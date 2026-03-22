@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FOOTBALLSA — Top Down Football</title>
+    <meta name="description" content="Play stunning top-down football on your phone. Free to play!">
+    <meta name="theme-color" content="#00ff88">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/public/manifest.json">
+    <link rel="stylesheet" href="/src/styles.css">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="FootballSA">
+    <meta property="og:description" content="Stunning top-down football game.">
+    <meta property="og:image" content="https://picsum.photos/seed/football/1200/630">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="app">
+        <!-- Main Menu -->
+        <div id="screen-menu" class="screen">
+            <div class="premium-crown hidden">👑</div>
+            <div class="coin-display glass">
+                <span style="color:var(--gold)">🪙</span>
+                <span id="menu-coin-count">50</span>
+            </div>
+            
+            <h1 class="logo">⚽ FOOTBALLSA</h1>
+            <p class="tagline">Top Down Football</p>
+            
+            <button class="btn btn-green" id="btn-play-1p">Play Now</button>
+            <button class="btn btn-blue" id="btn-play-2p">2 Player</button>
+            <button class="btn btn-gold" id="btn-shop">Shop</button>
+            <button class="btn btn-outline" id="btn-settings">Settings</button>
+            
+            <div id="ad-menu" class="ad-slot">Advertisement</div>
+            <p style="font-size: 10px; color: var(--muted); margin-top: 10px;">v1.0.0</p>
+        </div>
+
+        <!-- Team Select -->
+        <div id="screen-team-select" class="screen hidden">
+            <button class="btn-back" style="position:absolute; top:20px; left:20px; background:none; border:none; color:var(--green); font-size:24px;">←</button>
+            <h2 style="color:var(--green); margin-bottom:10px;">SELECT YOUR TEAM</h2>
+            
+            <input type="text" id="team-search" placeholder="Search teams..." class="glass" style="width:100%; padding:12px; color:white; border:none; outline:none; margin-bottom:10px;">
+            
+            <div class="team-grid" id="team-grid">
+                <!-- Teams injected by JS -->
+            </div>
+            
+            <div class="glass" style="width:100%; display:flex; justify-content:space-around; align-items:center; padding:10px;">
+                <div id="p1-selection" style="text-align:center">
+                    <div class="team-badge" id="p1-badge" style="background:var(--muted); margin:0 auto">?</div>
+                    <small id="p1-name">Player 1</small>
+                </div>
+                <div style="font-weight:bold; color:var(--pink)">VS</div>
+                <div id="p2-selection" style="text-align:center">
+                    <div class="team-badge" id="p2-badge" style="background:var(--muted); margin:0 auto">?</div>
+                    <small id="p2-name">Opponent</small>
+                </div>
+            </div>
+            
+            <button class="btn btn-green" id="btn-kickoff" disabled style="margin-top:20px;">KICK OFF!</button>
+        </div>
+
+        <!-- Shop -->
+        <div id="screen-shop" class="screen hidden">
+            <button class="btn-back" style="position:absolute; top:20px; left:20px; background:none; border:none; color:var(--gold); font-size:24px;">←</button>
+            <h2 style="color:var(--gold); margin-bottom:20px;">🪙 SHOP</h2>
+            
+            <div style="font-size:32px; font-weight:bold; color:var(--gold); margin-bottom:20px;">
+                🪙 <span id="shop-coin-count">50</span>
+            </div>
+
+            <div class="shop-section">
+                <div class="shop-header" style="background:linear-gradient(to right, var(--orange), #ff3300)">Coin Packs</div>
+                <div class="pack-grid">
+                    <div class="glass pack-card">
+                        <div style="font-size:24px">🪙</div>
+                        <div style="font-weight:bold">100</div>
+                        <div style="color:var(--muted); font-size:12px">R10</div>
+                        <button class="btn btn-gold" style="min-height:30px; padding:5px; font-size:12px; margin-top:5px;">BUY</button>
+                    </div>
+                    <div class="glass pack-card" style="border-color:var(--pink)">
+                        <div style="font-size:24px">🪙</div>
+                        <div style="font-weight:bold">300</div>
+                        <div style="color:var(--pink); font-size:10px; font-weight:bold">BEST VALUE</div>
+                        <div style="color:var(--muted); font-size:12px">R25</div>
+                        <button class="btn btn-gold" style="min-height:30px; padding:5px; font-size:12px; margin-top:5px;">BUY</button>
+                    </div>
+                    <div class="glass pack-card">
+                        <div style="font-size:24px">🪙</div>
+                        <div style="font-weight:bold">700</div>
+                        <div style="color:var(--muted); font-size:12px">R50</div>
+                        <button class="btn btn-gold" style="min-height:30px; padding:5px; font-size:12px; margin-top:5px;">BUY</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-section">
+                <div class="shop-header" style="background:linear-gradient(to right, var(--gold), #cc9900)">Premium</div>
+                <div class="glass" style="padding:15px; text-align:left;">
+                    <p style="font-size:14px; margin-bottom:10px;">👑 <strong>Premium Unlock</strong></p>
+                    <ul style="font-size:12px; color:var(--muted); list-style:none;">
+                        <li>✅ No Ads Ever</li>
+                        <li>✅ All Teams Unlocked</li>
+                        <li>✅ 500 Bonus Coins</li>
+                        <li>✅ Exclusive Gold Border</li>
+                    </ul>
+                    <button class="btn btn-gold" style="width:100%; margin-top:10px;">R29 — GO PREMIUM</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings -->
+        <div id="screen-settings" class="screen hidden">
+            <button class="btn-back" style="position:absolute; top:20px; left:20px; background:none; border:none; color:white; font-size:24px;">←</button>
+            <h2 style="margin-bottom:20px;">SETTINGS</h2>
+            
+            <div class="glass" style="width:100%; text-align:left;">
+                <div style="margin-bottom:15px;">
+                    <p style="font-size:14px; margin-bottom:5px;">Match Length</p>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn btn-outline setting-btn active" data-setting="time" data-value="180" style="min-height:40px; flex:1">3m</button>
+                        <button class="btn btn-outline setting-btn" data-setting="time" data-value="300" style="min-height:40px; flex:1">5m</button>
+                        <button class="btn btn-outline setting-btn" data-setting="time" data-value="600" style="min-height:40px; flex:1">10m</button>
+                    </div>
+                </div>
+                
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <span>Sound Effects</span>
+                    <button class="btn btn-green" id="toggle-sound" style="width:80px; min-height:30px; margin:0">ON</button>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <span>Vibration</span>
+                    <button class="btn btn-green" id="toggle-vibration" style="width:80px; min-height:30px; margin:0">ON</button>
+                </div>
+                
+                <button class="btn btn-pink" id="btn-clear-data" style="width:100%; min-height:40px; font-size:12px;">CLEAR ALL DATA</button>
+            </div>
+            
+            <p style="margin-top:20px; font-size:10px; color:var(--muted); text-align:center;">
+                POPIA: We store game data locally on your device.<br>No personal data is collected.
+            </p>
+        </div>
+
+        <!-- Game Over -->
+        <div id="screen-gameover" class="screen hidden" style="background:rgba(0,0,0,0.85)">
+            <h2 class="winner-text" id="winner-name">TEAM 1 WINS! 🏆</h2>
+            <div class="final-score">
+                <span id="score-1" style="color:var(--green)">2</span>
+                <span style="color:white">:</span>
+                <span id="score-2" style="color:var(--pink)">1</span>
+            </div>
+            
+            <div class="glass" style="width:100%; margin-bottom:20px; font-size:14px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <span>Shots</span>
+                    <span id="stat-shots">12 - 8</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
+                    <span>Possession</span>
+                    <span id="stat-possession">55% - 45%</span>
+                </div>
+                <p id="coin-reward" style="color:var(--gold); font-weight:bold; margin-top:10px; text-align:center;">+20 coins earned!</p>
+            </div>
+            
+            <button class="btn btn-green" id="btn-restart">Play Again</button>
+            <button class="btn btn-blue" id="btn-menu">Main Menu</button>
+            <button class="btn btn-gold" id="btn-share">Share Result</button>
+            
+            <div id="ad-gameover" class="ad-slot">Advertisement</div>
+        </div>
+    </div>
+
+    <!-- HUD & Overlays -->
+    <div id="goal-celebration" class="hidden">
+        <div class="goal-text">GOAL!</div>
+        <p id="goal-team" style="font-size:24px; font-weight:bold; color:white;"></p>
+    </div>
+
+    <div id="pause-menu" class="screen hidden" style="background:rgba(0,0,0,0.7)">
+        <h2 style="margin-bottom:30px;">PAUSED</h2>
+        <button class="btn btn-green" id="btn-resume">Resume</button>
+        <button class="btn btn-blue" id="btn-pause-restart">Restart</button>
+        <button class="btn btn-outline" id="btn-pause-menu">Main Menu</button>
+    </div>
+
+    <div id="controls" class="hidden">
+        <div class="d-pad">
+            <div></div><div class="d-btn" id="ctrl-up">↑</div><div></div>
+            <div class="d-btn" id="ctrl-left">←</div><div></div><div class="d-btn" id="ctrl-right">→</div>
+            <div></div><div class="d-btn" id="ctrl-down">↓</div><div></div>
+        </div>
+        <div class="action-btns">
+            <div class="action-btn shoot-btn" id="ctrl-shoot">SHOOT</div>
+            <div class="action-btn pass-btn" id="ctrl-pass">PASS</div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/game.js"></script>
+    <script type="module" src="/src/ui.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/public/sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
